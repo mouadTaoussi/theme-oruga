@@ -24,6 +24,7 @@ export default [
     "Sidebar",
     "Skeleton",
     "Slider",
+    "Statistic",
     "Steps",
     "Switch",
     "Table",

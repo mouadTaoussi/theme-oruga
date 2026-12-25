@@ -1,0 +1,134 @@
+@use "../utils/helpers" as h;
+@use "../utils/variables" as vars;
+
+/* @docs */
+$statistic-color: h.useVar("color-emphasis") !default;
+$statistic-label-color: h.useVar("color-muted") !default;
+$statistic-label-font-size: h.useVar("font-size") !default;
+$statistic-label-font-weight: h.useVar("font-weight") !default;
+$statistic-label-line-height: h.useVar("line-height") !default;
+$statistic-value-font-size: 2rem !default;
+$statistic-value-font-weight: 600 !default;
+$statistic-value-line-height: 1.2 !default;
+$statistic-icon-spacer: h.useVar("control-spacer") !default;
+$statistic-prefix-suffix-font-size: 0.75em !default;
+$statistic-prefix-suffix-font-weight: 500 !default;
+$statistic-padding: 1rem 1.25rem !default;
+$statistic-background-color: h.useVar("background-color") !default;
+$statistic-border: 1px solid h.useVar("border-color-subtle") !default;
+$statistic-border-radius: h.useVar("border-radius") !default;
+$statistic-box-shadow: 0 2px 6px h.useVar("control-shadow-color") !default;
+$statistic-margin-right: h.useVar("control-spacer") !default;
+/* @docs */
+
+.o-statistic {
+    @include h.defineVar("statistic-color", $statistic-color);
+    @include h.defineVar("statistic-label-color", $statistic-label-color);
+    @include h.defineVar(
+        "statistic-label-font-size",
+        $statistic-label-font-size
+    );
+    @include h.defineVar(
+        "statistic-label-font-weight",
+        $statistic-label-font-weight
+    );
+    @include h.defineVar(
+        "statistic-label-line-height",
+        $statistic-label-line-height
+    );
+    @include h.defineVar(
+        "statistic-value-font-size",
+        $statistic-value-font-size
+    );
+    @include h.defineVar(
+        "statistic-value-font-weight",
+        $statistic-value-font-weight
+    );
+    @include h.defineVar(
+        "statistic-value-line-height",
+        $statistic-value-line-height
+    );
+    @include h.defineVar("statistic-icon-spacer", $statistic-icon-spacer);
+    @include h.defineVar(
+        "statistic-prefix-suffix-font-size",
+        $statistic-prefix-suffix-font-size
+    );
+    @include h.defineVar(
+        "statistic-prefix-suffix-font-weight",
+        $statistic-prefix-suffix-font-weight
+    );
+    @include h.defineVar("statistic-padding", $statistic-padding);
+    @include h.defineVar(
+        "statistic-background-color",
+        $statistic-background-color
+    );
+    @include h.defineVar("statistic-border", $statistic-border);
+    @include h.defineVar("statistic-border-radius", $statistic-border-radius);
+    @include h.defineVar("statistic-box-shadow", $statistic-box-shadow);
+    @include h.defineVar("statistic-margin-right", $statistic-margin-right);
+
+    display: inline-flex;
+    flex-direction: column;
+    min-width: 0;
+    margin-right: h.useVar("statistic-margin-right");
+    padding: h.useVar("statistic-padding");
+    color: h.useVar("statistic-color");
+    background-color: h.useVar("statistic-background-color");
+    border: h.useVar("statistic-border");
+    border-radius: h.useVar("statistic-border-radius");
+    box-shadow: h.useVar("statistic-box-shadow");
+
+    &__label {
+        order: 2;
+        color: h.useVar("statistic-label-color");
+        font-size: h.useVar("statistic-label-font-size");
+        font-weight: h.useVar("statistic-label-font-weight");
+        line-height: h.useVar("statistic-label-line-height");
+    }
+
+    &__value {
+        display: flex;
+        align-items: baseline;
+        margin: 0;
+        font-size: h.useVar("statistic-value-font-size");
+        font-weight: h.useVar("statistic-value-font-weight");
+        line-height: h.useVar("statistic-value-line-height");
+    }
+
+    &__icon {
+        display: inline-flex;
+        align-self: center;
+        margin-right: h.useVar("statistic-icon-spacer");
+    }
+
+    &__prefix,
+    &__suffix {
+        font-size: h.useVar("statistic-prefix-suffix-font-size");
+        font-weight: h.useVar("statistic-prefix-suffix-font-weight");
+    }
+
+    &__prefix {
+        margin-right: 0.15em;
+    }
+
+    &__suffix {
+        margin-left: 0.15em;
+    }
+
+    // size variants
+    @each $name, $value in vars.$sizes {
+        &--#{$name} {
+            @include h.defineVar(
+                "statistic-value-font-size",
+                h.useVar("size-#{$name}")
+            );
+        }
+    }
+
+    // color variants
+    @each $name, $pair in vars.$colors {
+        &--#{$name} {
+            @include h.defineVar("statistic-color", h.useVar($name));
+        }
+    }
+}
